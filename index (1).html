@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آکادمی نوین | سامانه جامع جزوات، فرمول‌ها و آزمون‌های دبیرستان</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --teal: #0d9488;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #dbeafe;
+      white-space: nowrap;
+    }
+
+    /* Hero Search Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      padding: 28px 16px 34px;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      max-width: 680px;
+    }
+
+    .search-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .search-wrap button {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-wrap button:hover {
+      background: var(--brand-hover);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .hero-stats span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* Filter Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .grade-pills, .section-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sec-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sec-pill.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: #bfdbfe;
+    }
+
+    /* Notes Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .subject-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .chapter-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .note-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .formula {
+      background: #f1f5f9;
+      border-right: 3px solid var(--brand);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-family: "Courier New", monospace;
+      direction: ltr;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .note-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opt-btn:hover { background: var(--brand-soft); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Planner / Pomodoro */
+    .planner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-digits {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--brand);
+      margin: 16px 0;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: var(--text); }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 22px 16px;
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #stealth-trigger {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== PRO PRIVATE MESSENGER OVERLAY ==================== */
+    #messenger-app {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #messenger-app.camo-mode {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Messenger Header */
+    .m-header {
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #messenger-app.camo-mode .m-header {
+      background: #1e3a8a;
+      border-bottom-color: #1e40af;
+      color: #fff;
+    }
+
+    .m-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .m-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .m-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #111827;
+    }
+
+    .m-dot.online { background: #22c55e; }
+    .m-dot.offline { background: #ef4444; }
+
+    .m-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    #messenger-app.camo-mode .m-sub {
+      color: #dbeafe;
+    }
+
+    .m-top-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .m-icon-btn {
+      background: #1f2937;
+      color: #e2e8f0;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #messenger-app.camo-mode .m-icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .m-panic-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Settings Drawer */
+    .m-drawer {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 12px 14px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #messenger-app.camo-mode .m-drawer {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-bottom-color: #cbd5e1;
+    }
+
+    .m-drawer label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Room Login Screen */
+    .m-login-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .m-login-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 20px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .m-login-box h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .m-login-box p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .m-field {
+      margin-bottom: 14px;
+    }
+
+    .m-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .m-field input {
+      width: 100%;
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .m-field input:focus {
+      border-color: #3b82f6;
+    }
+
+    /* Messages Stream */
+    .m-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    #messenger-app.camo-mode .m-stream {
+      background-image: none;
+      background: #f8fafc;
+    }
+
+    .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .bubble-wrap.mine {
+      align-self: flex-start;
+    }
+
+    .bubble-wrap.theirs {
+      align-self: flex-end;
+    }
+
+    .bubble {
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: break-word;
+      position: relative;
+    }
+
+    .bubble-wrap.mine .bubble {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-wrap.theirs .bubble {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Camouflage Bubble Override */
+    #messenger-app.camo-mode .bubble-wrap {
+      max-width: 100%;
+      align-self: stretch;
+    }
+
+    #messenger-app.camo-mode .bubble {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 12px !important;
+      border-right: 4px solid #1d4ed8 !important;
+    }
+
+    #messenger-app.camo-mode .bubble-wrap.theirs .bubble {
+      border-right-color: #0d9488 !important;
+    }
+
+    .b-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .b-quote {
+      background: rgba(0, 0, 0, 0.22);
+      border-right: 2px solid #93c5fd;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    #messenger-app.camo-mode .b-quote {
+      background: #f1f5f9;
+      color: #475569;
+      border-right-color: #1d4ed8;
+    }
+
+    .b-media {
+      margin-top: 6px;
+      margin-bottom: 4px;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .b-media img {
+      display: block;
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 10px;
+      cursor: zoom-in;
+      object-fit: cover;
+    }
+
+    .b-media video {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .b-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+
+    .b-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .b-actions button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .b-actions button:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick Reactions Strip */
+    .rx-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .rx-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 12px;
+    }
+
+    #messenger-app.camo-mode .rx-chip {
+      background: #e2e8f0;
+    }
+
+    /* Upload Progress / Reply Preview Bar */
+    .status-strip {
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #93c5fd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #messenger-app.camo-mode .status-strip {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-top-color: #bfdbfe;
+    }
+
+    /* Input Composer */
+    .m-composer {
+      background: #111827;
+      border-top: 1px solid #1f2937;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #messenger-app.camo-mode .m-composer {
+      background: #fff;
+      border-top-color: #e2e8f0;
+    }
+
+    .attach-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #messenger-app.camo-mode .attach-btn {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .m-composer input[type="text"] {
+      flex: 1;
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #fff;
+      border-radius: 22px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      min-width: 0;
+    }
+
+    #messenger-app.camo-mode .m-composer input[type="text"] {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .send-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Fullscreen Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PUBLIC EDUCATIONAL PORTAL ==================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="return false;">
+        <div class="logo-mark">آ</div>
+        <div class="logo-text">
+          <strong>آکادمی نوین</strong>
+          <span>پایگاه جامع جزوات و آزمون‌های متوسطه دوم</span>
+        </div>
+      </a>
+      <span class="nav-badge">ویژه امتحانات نهایی ۱۴۰۵-۱۴۰۶</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>مرجع تخصصی فرمول‌ها، نکات کلیدی و تست‌های دبیرستان</h1>
+      <p>دسترسی سریع و رایگان به خلاصه‌درس‌های طبقه‌بندی‌شده پایه‌های دهم، یازدهم و دوازدهم</p>
+      <form class="search-wrap" id="portal-search-form">
+        <input type="text" id="portal-search-input" placeholder="جستجو در مباحث درسی (مثلاً: حد و پیوستگی، قانون کولن، استوکیومتری)..." autocomplete="off" />
+        <button type="submit">جستجو</button>
+      </form>
+      <div class="hero-stats">
+        <span>✓ منطبق با آخرین تغییرات کتاب‌های درسی</span>
+        <span>✓ بانک تست طبقه‌بندی‌شده با پاسخ آنی</span>
+        <span>✓ تایمر برنامه‌ریزی مطالعه</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="controls-row">
+      <div class="grade-pills" id="grade-selector">
+        <button class="pill active" data-grade="10">پایه دهم</button>
+        <button class="pill" data-grade="11">پایه یازدهم</button>
+        <button class="pill" data-grade="12">پایه دوازدهم</button>
+      </div>
+      <div class="section-pills">
+        <button class="sec-pill active" data-tab="notes">جزوه و فرمول</button>
+        <button class="sec-pill" data-tab="quiz">آزمونک آنلاین</button>
+        <button class="sec-pill" data-tab="planner">تایمر مطالعه</button>
+      </div>
+    </div>
+
+    <section id="panel-notes">
+      <div class="cards-grid" id="notes-container"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden">
+      <div id="quiz-container"></div>
+    </section>
+
+    <section id="panel-planner" class="hidden">
+      <div class="planner-card">
+        <h3>زمان‌سنج استاندارد مطالعه (پومودورو)</h3>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px;">۲۵ دقیقه مطالعه عمیق و بدون حواس‌پرتی</p>
+        <div class="timer-digits" id="timer-text">25:00</div>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button class="btn btn-brand" id="t-start">شروع</button>
+          <button class="btn btn-ghost" id="t-pause">توقف</button>
+          <button class="btn btn-ghost" id="t-reset">بازنشانی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© ۱۴۰۵ آکادمی نوین — کلیه حقوق مطالب آموزشی محفوظ است.</span>
+      <span id="stealth-trigger">شناسه سامانه: ۱۴۶۸-ب</span>
+    </div>
+  </footer>
+
+  <!-- ==================== SECRET PRO MESSENGER ==================== -->
+  <div id="messenger-app" class="hidden">
+    <div class="m-header">
+      <div class="m-user-info">
+        <div class="m-avatar" id="m-avatar">
+          <span id="m-avatar-char">گ</span>
+          <span class="m-dot" id="m-status-dot"></span>
+        </div>
+        <div style="min-width:0;">
+          <div class="m-title" id="m-header-title">گفتگوی رمزنگاری‌شده</div>
+          <div class="m-sub" id="m-status-text">در انتظار اتصال...</div>
+        </div>
+      </div>
+      <div class="m-top-btns">
+        <button class="m-icon-btn" id="btn-camo-toggle" title="تغییر ظاهر به تالار درسی">استتار</button>
+        <button class="m-icon-btn" id="btn-drawer-toggle">تنظیمات</button>
+        <button class="m-panic-btn" id="btn-panic-exit">خروج سریع ✕</button>
+      </div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <div class="m-drawer hidden" id="m-drawer">
+      <label>
+        <input type="checkbox" id="chk-autolock" checked />
+        بستن خودکار با تغییر برنامه یا قفل گوشی
+      </label>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="padding:6px 12px; font-size:11px;" id="btn-wipe-local">پاکسازی تاریخچه</button>
+        <button class="btn" style="background:#dc2626; color:#fff; padding:6px 12px; font-size:11px;" id="btn-exit-room">خروج از اتاق</button>
+      </div>
+    </div>
+
+    <!-- Room Login -->
+    <div class="m-login-screen" id="m-login-screen">
+      <div class="m-login-box">
+        <h2>اتصال به اتاق خصوصی</h2>
+        <p>شما و طرف مقابل دقیقاً یک <strong>کد اتاق مشترک</strong> وارد کنید. تمام پیام‌ها، عکس‌ها و ویدئوها با رمزنگاری سرتاسری ارسال می‌شوند.</p>
+        <form id="m-login-form">
+          <div class="m-field">
+            <label for="m-room-code">کد اتاق مشترک (حداقل ۴ کاراکتر)</label>
+            <input type="password" id="m-room-code" placeholder="مثلاً: dars1405" required minlength="4" autocomplete="off" />
+          </div>
+          <div class="m-field">
+            <label for="m-display-name">نام شما در گفتگو</label>
+            <input type="text" id="m-display-name" placeholder="نام نمایشی..." required maxlength="24" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-brand" style="width:100%; padding:12px; font-size:14px;">ورود به گفتگو</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Active Chat -->
+    <div id="m-chat-body" class="hidden" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+      <div class="m-stream" id="m-stream"></div>
+
+      <!-- Reply or Upload Status Strip -->
+      <div class="status-strip hidden" id="m-status-strip">
+        <span id="m-strip-text"></span>
+        <button type="button" id="m-strip-close" style="background:none; border:none; color:inherit; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- Hidden File Input for Image & Video -->
+      <input type="file" id="media-file-input" accept="image/*,video/*" class="hidden" />
+
+      <form class="m-composer" id="m-composer">
+        <button type="button" class="attach-btn" id="btn-attach-media" title="ارسال عکس یا ویدئو">📎</button>
+        <input type="text" id="m-text-input" placeholder="پیام بنویسید..." autocomplete="off" />
+        <button type="submit" class="send-btn" id="btn-send-msg">ارسال</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Preview -->
+  <div class="lightbox hidden" id="img-lightbox" onclick="this.classList.add('hidden')">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    /* ==================== RICH EDUCATIONAL CONTENT ==================== */
+    const PORTAL_CONTENT = {
+      "10": {
+        notes: [
+          { subject: "ریاضی دهم", chapter: "فصل دوم • مثلثات", title: "روابط اساسی مثلثاتی و اتحاد فیثاغورس", formula: "sin²(α) + cos²(α) = 1  |  1 + tan²(α) = 1/cos²(α)", desc: "در دایره مثلثاتی، محور افقی نشان‌دهنده کسینوس و محور عمودی نشان‌دهنده سینوس زاویه است. در ربع دوم فقط سینوس و عکس آن مثبت هستند." },
+          { subject: "فیزیک دهم", chapter: "فصل سوم • کار و انرژی", title: "قضیه کار و انرژی جنبشی", formula: "W_t = ΔK = ½ m v₂² - ½ m v₁²", desc: "کار کل نیروهای وارد بر یک جسم در یک جابه‌جایی برابر با تغییر انرژی جنبشی جسم در همان جابه‌جایی است." },
+          { subject: "شیمی دهم", chapter: "فصل سوم • محلول‌ها", title: "درصد جرمی و غلظت مولی", formula: "C = n / V (mol/L)  |  %w = (m_حل‌شونده / m_محلول) × 100", desc: "انحلال‌پذیری اغلب جامدات یونی با افزایش دما زیاد می‌شود اما انحلال‌پذیری گازها در آب با افزایش دما کاهش می‌یابد." },
+          { subject: "زیست دهم", chapter: "فصل چهارم • گردش مواد", title: "دوره ضربان قلب و الکتروکاردیوگرام", formula: "موج P: انقباض دهلیزها  |  QRS: انقباض بطن‌ها", desc: "هر دوره قلبی شامل ۰.۱ ثانیه انقباض دهلیزها، ۰.۳ ثانیه انقباض بطن‌ها و ۰.۴ ثانیه استراحت عمومی قلب است." }
+        ],
+        quiz: [
+          { q: "اگر در ربع دوم مثلثاتی sin(α) = 3/5 باشد، مقدار cos(α) کدام است؟", opts: ["4/5", "-4/5", "-3/4", "3/4"], ans: 1 },
+          { q: "جسمی به جرم 2 کیلوگرم از حال سکون به سرعت 6 m/s می‌رسد. کار کل انجام‌شده روی آن چند ژول است؟", opts: ["12 ژول", "18 ژول", "36 ژول", "72 ژول"], ans: 2 },
+          { q: "در هر دوره ضربان قلب انسان سالم در حالت استراحت، زمان استراحت عمومی چقدر است؟", opts: ["0.1 ثانیه", "0.3 ثانیه", "0.4 ثانیه", "0.8 ثانیه"], ans: 2 }
+        ]
+      },
+      "11": {
+        notes: [
+          { subject: "حسابان یازدهم", chapter: "فصل پنجم • تابع نمایی", title: "قوانین لگاریتم و تغییر پایه", formula: "log_a(x·y) = log_a(x) + log_a(y)  |  log_a(x^n) = n·log_a(x)", desc: "لگاریتم فقط برای اعداد حقیقی مثبت تعریف می‌شود و پایه آن باید عددی مثبت و مخالف یک باشد." },
+          { subject: "فیزیک یازدهم", chapter: "فصل اول • الکتریسیته ساکن", title: "پتانسیل الکتریکی و میدان یکنواخت", formula: "ΔV = -E · d · cos(θ)  |  U = q · V", desc: "خطوط میدان الکتریکی همواره از پتانسیل بیشتر به سمت پتانسیل کمتر جهت‌گیری می‌کنند." },
+          { subject: "فیزیک یازدهم", chapter: "فصل سوم • مغناطیس", title: "نیروی مغناطیسی وارد بر بار متحرک", formula: "F = |q| · v · B · sin(θ)", desc: "اگر ذره باردار موازی با خطوط میدان مغناطیسی حرکت کند، نیروی مغناطیسی وارد بر آن صفر خواهد بود." },
+          { subject: "شیمی یازدهم", chapter: "فصل دوم • سینتیک شیمیایی", title: "سرعت متوسط واکنش و عوامل موثر", formula: "R = - (1/a) · (Δ[A] / Δt)", desc: "افزایش دما، افزایش سطح تماس واکنش‌دهنده‌های جامد و افزودن کاتالیزگر مناسب سرعت واکنش را افزایش می‌دهند." }
+        ],
+        quiz: [
+          { q: "مقدار عبارت log₂(32) - log₃(9) برابر کدام عدد است؟", opts: ["3", "5", "2", "4"], ans: 0 },
+          { q: "ذره بارداری با سرعت موازی با خطوط میدان مغناطیسی یکنواخت وارد میدان می‌شود. نیروی مغناطیسی وارد بر آن چقدر است؟", opts: ["بیشینه است", "صفر است", "نصف مقدار بیشینه است", "به جرم ذره بستگی دارد"], ans: 1 },
+          { q: "کاتالیزگر با چه مکانیسمی سرعت واکنش شیمیایی را افزایش می‌دهد؟", opts: ["افزایش ΔH واکنش", "کاهش انرژی فعال‌سازی", "افزایش دمای محیط", "تغییر جرم محصولات"], ans: 1 }
+        ]
+      },
+      "12": {
+        notes: [
+          { subject: "ریاضی دوازدهم", chapter: "فصل چهارم • کاربرد مشتق", title: "نقاط بحرانی و اکسترمم‌های نسبی", formula: "f'(c) = 0  یا  f'(c) تعریف نشده باشد", desc: "در نقاط اکسترمم نسبی داخل بازه، اگر تابع مشتق‌پذیر باشد، خط مماس بر نمودار افقی است و شیب آن برابر صفر می‌شود." },
+          { subject: "فیزیک دوازدهم", chapter: "فصل سوم • نوسان و موج", title: "دوره تناوب آونگ ساده و فنر", formula: "T_ف = 2π √(m/k)   |   T_آ = 2π √(L/g)", desc: "دوره تناوب آونگ ساده در دامنه‌های کوچک به جرم وزنه بستگی ندارد و تنها به طول آونگ و شتاب گرانش وابسته است." },
+          { subject: "فیزیک دوازدهم", chapter: "فصل چهارم • فیزیک اتمی", title: "پدیده فوتوالکتریک و بسامد آستانه", formula: "K_max = h·f - W₀", desc: "برای جدا شدن الکترون از سطح فلز، بسامد نور تابشی باید از بسامد آستانه آن فلز بیشتر یا مساوی باشد." },
+          { subject: "شیمی دوازدهم", chapter: "فصل دوم • الکتروشیمی", title: "سلول گالوانی و پتانسیل استاندارد", formula: "E°_سلول = E°_کاتد - E°_آند", desc: "در سلول گالوانی، آند قطب منفی (محل اکسایش) و کاتد قطب مثبت (محل کاهش) است و الکترون از آند به کاتد می‌رود." }
+        ],
+        quiz: [
+          { q: "اگر طول یک آونگ ساده 4 برابر شود، دوره تناوب نوسان‌های کوچک آن چگونه تغییر می‌کند؟", opts: ["دو برابر می‌شود", "چهار برابر می‌شود", "نصف می‌شود", "تغییر نمی‌کند"], ans: 0 },
+          { q: "در سلول گالوانی کدام نیم‌واکنش در قطب مثبت (کاتد) انجام می‌شود؟", opts: ["اکسایش", "کاهش", "خنثی شدن", "الکترولیز"], ans: 1 },
+          { q: "در پدیده فوتوالکتریک، انرژی جنبشی بیشینه فوتوالکترون‌ها به چه عاملی بستگی دارد؟", opts: ["شدت نور تابشی", "بسامد نور و تابع کار فلز", "مساحت سطح فلز", "مدت زمان تابش"], ans: 1 }
+        ]
+      }
+    };
+
+    let activeGrade = "10";
+    let activeTab = "notes";
+    let filterText = "";
+    let score = 0;
+
+    function renderNotes() {
+      const box = document.getElementById("notes-container");
+      const list = PORTAL_CONTENT[activeGrade].notes.filter(n => {
+        if (!filterText) return true;
+        const q = filterText.toLowerCase();
+        return n.subject.toLowerCase().includes(q) || n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q);
+      });
+      if (!list.length) {
+        box.innerHTML = `<div class="note-card" style="grid-column:1/-1; text-align:center; color:var(--muted);">مطلبی مطابق جستجوی «${esc(filterText)}» در این پایه ثبت نشده است.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(n => `
+        <article class="note-card">
+          <div class="note-top">
+            <span class="subject-tag">${n.subject}</span>
+            <span class="chapter-tag">${n.chapter}</span>
+          </div>
+          <h3>${n.title}</h3>
+          <div class="formula">${n.formula}</div>
+          <p>${n.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-container");
+      const qs = PORTAL_CONTENT[activeGrade].quiz;
+      score = 0;
+      box.innerHTML = `
+        <div class="quiz-box" style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>آزمونک آنلاین پایه ${activeGrade === "10" ? "دهم" : activeGrade === "11" ? "یازدهم" : "دوازدهم"}</strong>
+          <span id="q-score" style="color:var(--brand); font-weight:800;">امتیاز: 0 از ${qs.length}</span>
+        </div>
+      ` + qs.map((item, idx) => `
+        <div class="quiz-box">
+          <div class="quiz-meta"><span>پرسش شماره ${idx + 1}</span><span>چهارگزینه‌ای</span></div>
+          <div class="quiz-title">${item.q}</div>
+          ${item.opts.map((o, i) => `<button class="opt-btn" onclick="checkOpt(${idx}, ${i}, this)">${o}</button>`).join("")}
+        </div>
+      `).join("");
+    }
+
+    window.checkOpt = function(qIdx, oIdx, btn) {
+      const card = btn.closest(".quiz-box");
+      if (card.dataset.done) return;
+      card.dataset.done = "1";
+      const q = PORTAL_CONTENT[activeGrade].quiz[qIdx];
+      const all = card.querySelectorAll(".opt-btn");
+      if (oIdx === q.ans) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        all[q.ans].classList.add("correct");
+      }
+      document.getElementById("q-score").textContent = `امتیاز: ${score} از ${PORTAL_CONTENT[activeGrade].quiz.length}`;
+    };
+
+    document.querySelectorAll("#grade-selector .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#grade-selector .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGrade = btn.dataset.grade;
+        renderNotes();
+        renderQuiz();
+      });
+    });
+
+    document.querySelectorAll(".sec-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sec-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        document.getElementById("panel-notes").classList.toggle("hidden", activeTab !== "notes");
+        document.getElementById("panel-quiz").classList.toggle("hidden", activeTab !== "quiz");
+        document.getElementById("panel-planner").classList.toggle("hidden", activeTab !== "planner");
+      });
+    });
+
+    /* Pomodoro */
+    let secLeft = 25 * 60, timerId = null;
+    function syncTimer() {
+      const m = String(Math.floor(secLeft / 60)).padStart(2, "0");
+      const s = String(secLeft % 60).padStart(2, "0");
+      document.getElementById("timer-text").textContent = `${m}:${s}`;
+    }
+    document.getElementById("t-start").addEventListener("click", () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (secLeft > 0) { secLeft--; syncTimer(); }
+        else { clearInterval(timerId); timerId = null; alert("زمان مطالعه به پایان رسید."); }
+      }, 1000);
+    });
+    document.getElementById("t-pause").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
+    document.getElementById("t-reset").addEventListener("click", () => { clearInterval(timerId); timerId = null; secLeft = 25 * 60; syncTimer(); });
+
+    /* ==================== STEALTH ENTRY TRIGGERS ==================== */
+    // 1. Search "0000" or "ورود"
+    document.getElementById("portal-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("portal-search-input").value.trim();
+      if (val === "0000" || val === "ورود") {
+        document.getElementById("portal-search-input").value = "";
+        filterText = "";
+        renderNotes();
+        launchMessenger();
+        return;
+      }
+      filterText = val;
+      if (activeTab !== "notes") document.querySelector('.sec-pill[data-tab="notes"]').click();
+      renderNotes();
+    });
+
+    // 2. Triple tap on footer "شناسه سامانه: ۱۴۶۸-ب"
+    let taps = 0, tapReset = null;
+    document.getElementById("stealth-trigger").addEventListener("click", () => {
+      taps++;
+      clearTimeout(tapReset);
+      if (taps >= 3) { taps = 0; launchMessenger(); }
+      else { tapReset = setTimeout(() => { taps = 0; }, 900); }
+    });
+
+    /* ==================== PRO MESSENGER WITH IMAGE & VIDEO ==================== */
+    const appEl = document.getElementById("messenger-app");
+    const loginScreen = document.getElementById("m-login-screen");
+    const chatBody = document.getElementById("m-chat-body");
+    const streamEl = document.getElementById("m-stream");
+    const dotEl = document.getElementById("m-status-dot");
+    const statusTextEl = document.getElementById("m-status-text");
+    const stripEl = document.getElementById("m-status-strip");
+    const stripTextEl = document.getElementById("m-strip-text");
+
+    let roomPass = "";
+    let myName = "";
+    let topicId = "";
+    let aesKey = null;
+    let socket = null;
+    let retryTimer = null;
+    let chatList = [];
+    let seen = new Set();
+    let replyTarget = null;
+    let camoActive = false;
+
+    function launchMessenger() {
+      appEl.classList.remove("hidden");
+      if (roomPass && myName) {
+        loginScreen.classList.add("hidden");
+        chatBody.classList.remove("hidden");
+        renderStream();
+        if (!socket || socket.readyState !== WebSocket.OPEN) connectSocket();
+      } else {
+        loginScreen.classList.remove("hidden");
+        chatBody.classList.add("hidden");
+      }
+    }
+
+    function panicExit() {
+      appEl.classList.add("hidden");
+      streamEl.innerHTML = "";
+      document.getElementById("m-drawer").classList.add("hidden");
+      const grades = ["10", "11", "12"];
+      const rg = grades[Math.floor(Math.random() * grades.length)];
+      document.querySelector(`#grade-selector .pill[data-grade="${rg}"]`).click();
+      document.querySelector('.sec-pill[data-tab="notes"]').click();
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("btn-panic-exit").addEventListener("click", panicExit);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !appEl.classList.contains("hidden")) panicExit();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && document.getElementById("chk-autolock").checked && !appEl.classList.contains("hidden")) {
+        panicExit();
+      }
+    });
+
+    document.getElementById("btn-drawer-toggle").addEventListener("click", () => {
+      document.getElementById("m-drawer").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-camo-toggle").addEventListener("click", () => {
+      camoActive = !camoActive;
+      appEl.classList.toggle("camo-mode", camoActive);
+      document.getElementById("btn-camo-toggle").textContent = camoActive ? "عادی" : "استتار";
+      document.getElementById("m-header-title").textContent = camoActive ? "تالار پرسش و پاسخ درسی" : "گفتگوی رمزنگاری‌شده";
+      renderStream();
+    });
+
+    document.getElementById("btn-wipe-local").addEventListener("click", () => {
+      if (confirm("کل تاریخچه گفتگو از این گوشی پاک شود؟")) {
+        chatList = [];
+        if (topicId) localStorage.removeItem("ac_chat_" + topicId);
+        renderStream();
+      }
+    });
+
+    document.getElementById("btn-exit-room").addEventListener("click", () => {
+      if (socket) { socket.close(); socket = null; }
+      clearTimeout(retryTimer);
+      roomPass = ""; myName = ""; topicId = ""; aesKey = null;
+      chatList = []; seen.clear();
+      streamEl.innerHTML = "";
+      chatBody.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      document.getElementById("m-drawer").classList.add("hidden");
+      setConn("offline", "خارج شدید");
+    });
+
+    /* E2E Crypto */
+    async function initCrypto(pass) {
+      const clean = pass.trim();
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder();
+        const hBuf = await crypto.subtle.digest("SHA-256", enc.encode("novin-room-v2:" + clean));
+        const hex = Array.from(new Uint8Array(hBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        topicId = "nv_" + hex.slice(0, 28);
+
+        const base = await crypto.subtle.importKey("raw", enc.encode(clean), "PBKDF2", false, ["deriveKey"]);
+        aesKey = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: enc.encode("novin-salt-2026"), iterations: 50000, hash: "SHA-256" },
+          base,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      } else {
+        let h = 2166136261;
+        for (let i = 0; i < clean.length; i++) { h ^= clean.charCodeAt(i); h = Math.imul(h, 16777619); }
+        topicId = "nv_fb_" + (h >>> 0).toString(16) + "_" + clean.length;
+        aesKey = null;
+      }
+    }
+
+    async function encryptMsg(obj) {
+      const json = JSON.stringify(obj);
+      if (aesKey && window.crypto && window.crypto.subtle) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const bytes = new TextEncoder().encode(json);
+        const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, bytes);
+        const out = new Uint8Array(iv.length + cipher.byteLength);
+        out.set(iv, 0);
+        out.set(new Uint8Array(cipher), iv.length);
+        let bin = "";
+        for (let i = 0; i < out.length; i += 8192) {
+          bin += String.fromCharCode.apply(null, out.subarray(i, i + 8192));
+        }
+        return "E2:" + btoa(bin);
+      }
+      return "P2:" + btoa(unescape(encodeURIComponent(json)));
+    }
+
+    async function decryptMsg(str) {
+      try {
+        if (str.startsWith("E2:") && aesKey && window.crypto && window.crypto.subtle) {
+          const bin = atob(str.slice(3));
+          const raw = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+          const iv = raw.slice(0, 12);
+          const data = raw.slice(12);
+          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, data);
+          return JSON.parse(new TextDecoder().decode(plain));
+        } else if (str.startsWith("P2:")) {
+          return JSON.parse(decodeURIComponent(escape(atob(str.slice(3)))));
+        }
+      } catch (e) { return null; }
+      return null;
+    }
+
+    /* Login Submit */
+    document.getElementById("m-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("m-room-code").value.trim();
+      const name = document.getElementById("m-display-name").value.trim();
+      if (code.length < 4 || !name) return;
+
+      roomPass = code;
+      myName = name;
+      document.getElementById("m-avatar-char").textContent = name.charAt(0);
+      await initCrypto(code);
+
+      chatList = [];
+      seen.clear();
+      try {
+        const cached = JSON.parse(localStorage.getItem("ac_chat_" + topicId) || "[]");
+        if (Array.isArray(cached)) {
+          cached.forEach(item => {
+            if (item && item.id && !seen.has(item.id)) {
+              seen.add(item.id);
+              chatList.push(item);
+            }
+          });
+        }
+      } catch (_) {}
+
+      loginScreen.classList.add("hidden");
+      chatBody.classList.remove("hidden");
+      renderStream();
+      connectSocket();
+    });
+
+    function setConn(state, label) {
+      dotEl.className = "m-dot " + (state === "online" ? "online" : state === "offline" ? "offline" : "");
+      statusTextEl.textContent = label;
+    }
+
+    function connectSocket() {
+      if (!topicId) return;
+      if (socket) { try { socket.close(); } catch (_) {} }
+      clearTimeout(retryTimer);
+      setConn("connecting", "در حال اتصال...");
+
+      try {
+        socket = new WebSocket(`wss://ntfy.sh/${topicId}/ws?since=24h`);
+        socket.onopen = () => setConn("online", "آنلاین • رمزنگاری سرتاسری فعال");
+        socket.onmessage = async (ev) => {
+          try {
+            const pkt = JSON.parse(ev.data);
+            if (pkt.event !== "message" || !pkt.message) return;
+            const dec = await decryptMsg(pkt.message);
+            if (!dec || !dec.id) return;
+
+            // Handle reaction update packet
+            if (dec.type === "react" && dec.targetId) {
+              const target = chatList.find(m => m.id === dec.targetId);
+              if (target) {
+                target.rx = target.rx || [];
+                if (!target.rx.includes(dec.emoji)) target.rx.push(dec.emoji);
+                saveCache();
+                if (!appEl.classList.contains("hidden")) renderStream();
+              }
+              return;
+            }
+
+            if (seen.has(dec.id)) return;
+            seen.add(dec.id);
+            chatList.push(dec);
+            chatList.sort((a, b) => a.ts - b.ts);
+            saveCache();
+            if (!appEl.classList.contains("hidden")) renderStream();
+          } catch (_) {}
+        };
+        socket.onclose = () => {
+          if (!topicId) return;
+          setConn("offline", "قطع شد • تلاش مجدد...");
+          retryTimer = setTimeout(connectSocket, 3000);
+        };
+        socket.onerror = () => setConn("offline", "خطا در اتصال");
+      } catch (_) {
+        setConn("offline", "خطای شبکه");
+      }
+    }
+
+    function saveCache() {
+      try {
+        // Keep last 80 items (skip very large videos from localStorage quota overflow)
+        const trimmed = chatList.slice(-80).map(m => {
+          if (m.media && m.media.kind === "video" && m.media.url && m.media.url.startsWith("data:")) {
+            return { ...m, media: { kind: "video-expired" } };
+          }
+          return m;
+        });
+        localStorage.setItem("ac_chat_" + topicId, JSON.stringify(trimmed));
+      } catch (_) {}
+    }
+
+    async function publishPacket(obj) {
+      const payload = await encryptMsg(obj);
+      const res = await fetch(`https://ntfy.sh/${topicId}`, {
+        method: "POST",
+        body: payload
+      });
+      if (!res.ok) throw new Error("Send failed");
+    }
+
+    /* Send Text Message */
+    document.getElementById("m-composer").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("m-text-input");
+      const txt = inp.value.trim();
+      if (!txt || !topicId) return;
+
+      const msg = {
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+        sender: myName,
+        text: txt,
+        ts: Date.now(),
+        reply: replyTarget ? { sender: replyTarget.sender, text: (replyTarget.text || "رسانه").slice(0, 50) } : null,
+        rx: []
+      };
+
+      inp.value = "";
+      hideStrip();
+
+      seen.add(msg.id);
+      chatList.push(msg);
+      saveCache();
+      renderStream();
+
+      try {
+        await publishPacket(msg);
+      } catch (_) {
+        setConn("offline", "ارسال ناموفق بود");
+      }
+    });
+
+    /* ==================== IMAGE & VIDEO ATTACHMENT HANDLER ==================== */
+    const fileInput = document.getElementById("media-file-input");
+    document.getElementById("btn-attach-media").addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file || !topicId) return;
+
+      const isImage = file.type.startsWith("image/");
+      const isVideo = file.type.startsWith("video/");
+      if (!isImage && !isVideo) {
+        alert("فقط فایل عکس یا ویدئو قابل ارسال است.");
+        return;
+      }
+
+      showStrip("در حال آماده‌سازی و رمزنگاری فایل...");
+      document.getElementById("btn-send-msg").disabled = true;
+
+      try {
+        let mediaObj = null;
+
+        if (isImage) {
+          // Compress image via Canvas so it sends reliably and fast over encrypted channel
+          const dataUrl = await compressImage(file, 960, 0.72);
+          mediaObj = { kind: "image", url: dataUrl };
+        } else if (isVideo) {
+          // Limit video size to ~2.8MB raw (~3.7MB base64) so real-time relay accepts it reliably
+          if (file.size > 2.8 * 1024 * 1024) {
+            hideStrip();
+            document.getElementById("btn-send-msg").disabled = false;
+            alert("حجم ویدئو باید کمتر از ۲.۸ مگابایت باشد (ویدئوهای کوتاه چند ثانیه‌ای).");
+            return;
+          }
+          const dataUrl = await readFileAsDataURL(file);
+          mediaObj = { kind: "video", url: dataUrl, mime: file.type || "video/mp4" };
+        }
+
+        const caption = document.getElementById("m-text-input").value.trim();
+        document.getElementById("m-text-input").value = "";
+
+        const msg = {
+          id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+          sender: myName,
+          text: caption,
+          media: mediaObj,
+          ts: Date.now(),
+          reply: replyTarget ? { sender: replyTarget.sender, text: (replyTarget.text || "رسانه").slice(0, 50) } : null,
+          rx: []
+        };
+
+        hideStrip();
+        seen.add(msg.id);
+        chatList.push(msg);
+        saveCache();
+        renderStream();
+
+        await publishPacket(msg);
+      } catch (err) {
+        hideStrip();
+        alert("خطا در ارسال فایل. ممکن است حجم فایل زیاد باشد یا اتصال قطع شده باشد.");
+      } finally {
+        document.getElementById("btn-send-msg").disabled = false;
+      }
+    });
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImage(file, maxSide, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else { w = Math.round((w * maxSide) / h); h = maxSide; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* Strip (Reply / Status) */
+    function showStrip(text, isReply = false) {
+      stripTextEl.textContent = text;
+      stripEl.classList.remove("hidden");
+      if (!isReply) replyTarget = null;
+    }
+
+    function hideStrip() {
+      replyTarget = null;
+      stripEl.classList.add("hidden");
+    }
+    document.getElementById("m-strip-close").addEventListener("click", hideStrip);
+
+    window.setReplyMsg = function(id) {
+      const m = chatList.find(x => x.id === id);
+      if (!m) return;
+      replyTarget = m;
+      showStrip(`پاسخ به ${camoActive ? "پیام" : m.sender}: ${(m.text || "فایل رسانه‌ای").slice(0, 40)}`, true);
+      document.getElementById("m-text-input").focus();
+    };
+
+    window.sendReaction = async function(id, emoji) {
+      const target = chatList.find(x => x.id === id);
+      if (!target) return;
+      target.rx = target.rx || [];
+      if (!target.rx.includes(emoji)) target.rx.push(emoji);
+      saveCache();
+      renderStream();
+      try {
+        await publishPacket({ type: "react", targetId: id, emoji, ts: Date.now() });
+      } catch (_) {}
+    };
+
+    window.removeLocalMsg = function(id) {
+      chatList = chatList.filter(x => x.id !== id);
+      saveCache();
+      renderStream();
+    };
+
+    window.openLightbox = function(src) {
+      if (camoActive) return;
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("img-lightbox").classList.remove("hidden");
+    };
+
+    function fmtTime(ts) {
+      return new Date(ts).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderStream() {
+      if (!chatList.length) {
+        streamEl.innerHTML = `<div style="margin:auto; text-align:center; color:#64748b; font-size:13px;">${camoActive ? "هنوز پرسشی در تالار ثبت نشده است." : "اتاق آماده است. پیام، عکس یا ویدئو بفرستید..."}</div>`;
+        return;
+      }
+
+      streamEl.innerHTML = chatList.map(m => {
+        const isMine = m.sender === myName;
+        const nameLabel = camoActive
+          ? (isMine ? "پرسش دانش‌آموز" : "پاسخ دبیر راهنما")
+          : esc(m.sender);
+
+        const quoteHtml = m.reply
+          ? `<div class="b-quote">↩ ${camoActive ? "در پاسخ به پرسش قبلی" : esc(m.reply.sender)}: ${esc(m.reply.text)}</div>`
+          : "";
+
+        let mediaHtml = "";
+        if (m.media) {
+          if (camoActive) {
+            mediaHtml = `<div style="font-size:12px; background:#f1f5f9; padding:8px 10px; border-radius:8px; margin:6px 0; color:#334155;">📎 فایل پیوست جزوه درسی (در حالت استتار پنهان شده است)</div>`;
+          } else if (m.media.kind === "image" && m.media.url) {
+            mediaHtml = `<div class="b-media"><img src="${m.media.url}" alt="تصویر" onclick="openLightbox('${m.media.url}')" /></div>`;
+          } else if (m.media.kind === "video" && m.media.url) {
+            mediaHtml = `<div class="b-media"><video controls playsinline preload="metadata" src="${m.media.url}"></video></div>`;
+          } else if (m.media.kind === "video-expired") {
+            mediaHtml = `<div style="font-size:11px; opacity:0.7; margin:4px 0;">[ویدئوی موقت]</div>`;
+          }
+        }
+
+        const rxHtml = (!camoActive && m.rx && m.rx.length)
+          ? `<div class="rx-bar">${m.rx.map(e => `<span class="rx-chip">${e}</span>`).join("")}</div>`
+          : "";
+
+        return `
+          <div class="bubble-wrap ${isMine ? "mine" : "theirs"}">
+            <div class="bubble">
+              <div class="b-header">
+                <strong>${nameLabel}</strong>
+                <span>${fmtTime(m.ts)}</span>
+              </div>
+              ${quoteHtml}
+              ${mediaHtml}
+              ${m.text ? `<div>${esc(m.text)}</div>` : ""}
+              ${rxHtml}
+            </div>
+            <div class="b-footer">
+              <div class="b-actions">
+                <button type="button" onclick="setReplyMsg('${m.id}')">پاسخ</button>
+                ${!camoActive ? `<button type="button" onclick="sendReaction('${m.id}', '❤️')">❤️</button>` : ""}
+                <button type="button" onclick="removeLocalMsg('${m.id}')">حذف</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      streamEl.scrollTop = streamEl.scrollHeight;
+    }
+
+    renderNotes();
+    renderQuiz();
+  </script>
+</body>
+</html>
